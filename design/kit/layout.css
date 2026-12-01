@@ -1,0 +1,174 @@
+/* ==========================================================================
+   kit/layout.css — Responsive layout primitives
+   Mobile-first, largely media-query-free, reads tokens only.
+   Spec: docs/BUILD-PLAN.md section 5
+   ========================================================================== */
+
+@layer dk-layout {
+
+  /* --------------------------------------------------------------------------
+     .dk-container
+     Centered content container with fluid horizontal padding.
+     -------------------------------------------------------------------------- */
+  .dk-container {
+    width: 100%;
+    max-width: var(--container-max, 1200px);
+    margin-inline: auto;
+    padding-inline: var(--container-pad, var(--space-4, 1rem));
+  }
+
+  .dk-container--narrow {
+    max-width: var(--container-narrow, 768px);
+  }
+
+  .dk-container--wide {
+    max-width: var(--container-wide, 1440px);
+  }
+
+  /* --------------------------------------------------------------------------
+     .dk-stack
+     Vertical stack layout with custom gap.
+     -------------------------------------------------------------------------- */
+  .dk-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--stack-gap, var(--space-4, 1rem));
+  }
+
+  .dk-stack--tight {
+    --stack-gap: var(--space-2, 0.5rem);
+  }
+
+  .dk-stack--loose {
+    --stack-gap: var(--space-8, 2rem);
+  }
+
+  /* --------------------------------------------------------------------------
+     .dk-cluster
+     Horizontal flex-wrap layout for inline tags, buttons, filters.
+     -------------------------------------------------------------------------- */
+  .dk-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cluster-gap, var(--space-3, 0.75rem));
+  }
+
+  .dk-cluster--between {
+    justify-content: space-between;
+  }
+
+  .dk-cluster--center {
+    justify-content: center;
+  }
+
+  .dk-cluster--end {
+    justify-content: flex-end;
+  }
+
+  /* --------------------------------------------------------------------------
+     .dk-grid
+     Intrinsic auto-fit grid that adapts to any screen without media queries.
+     -------------------------------------------------------------------------- */
+  .dk-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--grid-min, 280px)), 1fr)
+    );
+    gap: var(--grid-gap, var(--space-4, 1rem));
+  }
+
+  .dk-grid--dense {
+    --grid-min: 200px;
+    --grid-gap: var(--space-3, 0.75rem);
+  }
+
+  .dk-grid--wide {
+    --grid-min: 360px;
+    --grid-gap: var(--space-6, 1.5rem);
+  }
+
+  /* --------------------------------------------------------------------------
+     .dk-sidebar
+     Sidebar + main content layout using flex-grow ratio trick.
+     Sidebar wraps below on mobile screens automatically without media queries.
+     -------------------------------------------------------------------------- */
+  .dk-sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sidebar-gap, var(--space-6, 1.5rem));
+    align-items: flex-start;
+  }
+
+  .dk-sidebar > :first-child {
+    flex-basis: var(--sidebar-width, 240px);
+    flex-grow: 1;
+  }
+
+  .dk-sidebar > :last-child {
+    flex-basis: 0;
+    flex-grow: 999;
+    min-inline-size: min(100%, 320px);
+  }
+
+  /* --------------------------------------------------------------------------
+     .dk-switcher
+     Horizontal on wide viewports, collapses to single column on mobile.
+     Uses CSS threshold calculation.
+     -------------------------------------------------------------------------- */
+  .dk-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--switcher-gap, var(--space-4, 1rem));
+  }
+
+  .dk-switcher > * {
+    flex-grow: 1;
+    flex-basis: calc((var(--switcher-threshold, 640px) - 100%) * 999);
+  }
+
+  /* --------------------------------------------------------------------------
+     .dk-cover
+     Full 100dvh layout centered vertically (hero or auth pages).
+     -------------------------------------------------------------------------- */
+  .dk-cover {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: var(--cover-pad, var(--space-6, 1.5rem));
+  }
+
+  .dk-cover > * {
+    margin-block: auto;
+  }
+
+  .dk-cover > :first-child:not(:only-child) {
+    margin-block-start: 0;
+  }
+
+  .dk-cover > :last-child:not(:only-child) {
+    margin-block-end: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     .dk-frame
+     Aspect-ratio box for media or maps.
+     -------------------------------------------------------------------------- */
+  .dk-frame {
+    aspect-ratio: var(--frame-ratio, 16 / 9);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-md, 8px);
+  }
+
+  .dk-frame > img,
+  .dk-frame > video {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}

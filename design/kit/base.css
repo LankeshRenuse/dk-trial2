@@ -1,0 +1,461 @@
+/* ==========================================================================
+   kit/base.css — CSS reset and base typography
+   Design-Kit primitive layer
+   ========================================================================== */
+
+@layer dk-base, dk-layout, dk-components;
+
+@layer dk-base {
+
+  /* --------------------------------------------------------------------------
+     Box-sizing reset
+     -------------------------------------------------------------------------- */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* --------------------------------------------------------------------------
+     Remove default margins and padding
+     -------------------------------------------------------------------------- */
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     Root / document
+     -------------------------------------------------------------------------- */
+  :root {
+    /* Fallback tokens — themes should override these */
+    --font-body:    system-ui, sans-serif;
+    --font-heading: var(--font-body);
+    --font-mono:    ui-monospace, "Cascadia Code", "Fira Code", monospace;
+
+    /* Focus ring */
+    --focus-ring: 2px solid var(--accent, oklch(0.6 0.2 260));
+    --focus-ring-offset: 2px;
+
+    /* Smooth theme transitions */
+    --transition-color: color 0.15s ease,
+                        background-color 0.15s ease,
+                        border-color 0.15s ease,
+                        outline-color 0.15s ease,
+                        fill 0.15s ease,
+                        stroke 0.15s ease;
+  }
+
+  /* --------------------------------------------------------------------------
+     HTML element
+     -------------------------------------------------------------------------- */
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    hanging-punctuation: first last;
+  }
+
+  /* --------------------------------------------------------------------------
+     Body
+     -------------------------------------------------------------------------- */
+  body {
+    font-family: var(--font-body, system-ui, sans-serif);
+    font-size: var(--text-base, 1rem);
+    line-height: var(--leading-base, 1.6);
+    color: var(--text, oklch(0.15 0 0));
+    background-color: var(--bg, oklch(0.98 0 0));
+    min-height: 100dvh;
+    transition: var(--transition-color);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* --------------------------------------------------------------------------
+     Typography — Headings
+     -------------------------------------------------------------------------- */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading, var(--font-body, system-ui, sans-serif));
+    font-weight: var(--weight-heading, 700);
+    line-height: var(--leading-tight, 1.2);
+    color: var(--text-heading, var(--text, oklch(0.15 0 0)));
+    text-wrap: balance;
+    transition: var(--transition-color);
+  }
+
+  h1 { font-size: var(--text-4xl, 2.25rem); }
+  h2 { font-size: var(--text-3xl, 1.875rem); }
+  h3 { font-size: var(--text-2xl, 1.5rem); }
+  h4 { font-size: var(--text-xl,  1.25rem); }
+  h5 { font-size: var(--text-lg,  1.125rem); }
+  h6 { font-size: var(--text-md,  1rem); }
+
+  /* --------------------------------------------------------------------------
+     Typography — Body text
+     -------------------------------------------------------------------------- */
+  p,
+  li,
+  dt,
+  dd,
+  figcaption,
+  blockquote {
+    font-family: var(--font-body, system-ui, sans-serif);
+    color: var(--text, oklch(0.15 0 0));
+    text-wrap: pretty;
+    transition: var(--transition-color);
+  }
+
+  p + p {
+    margin-block-start: var(--space-3, 0.75rem);
+  }
+
+  /* --------------------------------------------------------------------------
+     Links
+     -------------------------------------------------------------------------- */
+  a {
+    color: var(--accent, oklch(0.6 0.2 260));
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--accent, oklch(0.6 0.2 260)) 40%, transparent);
+    text-underline-offset: 0.2em;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+
+  a:hover {
+    color: var(--accent-hover, color-mix(in oklch, var(--accent, oklch(0.6 0.2 260)) 80%, black));
+    text-decoration-color: var(--accent, oklch(0.6 0.2 260));
+  }
+
+  a:visited {
+    color: var(--accent-visited, color-mix(in oklch, var(--accent, oklch(0.6 0.2 260)) 70%, oklch(0.5 0 0)));
+  }
+
+  /* --------------------------------------------------------------------------
+     :focus-visible — global ring
+     -------------------------------------------------------------------------- */
+  :focus-visible {
+    outline: var(--focus-ring, 2px solid var(--accent, oklch(0.6 0.2 260)));
+    outline-offset: var(--focus-ring-offset, 2px);
+    border-radius: var(--radius-sm, 0.25rem);
+  }
+
+  /* Remove focus ring for mouse/touch */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* --------------------------------------------------------------------------
+     Code / monospace
+     -------------------------------------------------------------------------- */
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono, ui-monospace, "Cascadia Code", monospace);
+    font-size: 0.9em;
+  }
+
+  code:not(pre code) {
+    background-color: var(--surface-code, color-mix(in oklch, var(--accent, oklch(0.6 0.2 260)) 10%, var(--bg, oklch(0.98 0 0))));
+    color: var(--text-code, var(--text, oklch(0.15 0 0)));
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm, 0.25rem);
+    border: 1px solid var(--border, oklch(0.85 0 0));
+  }
+
+  pre {
+    background-color: var(--surface, oklch(0.95 0 0));
+    color: var(--text, oklch(0.15 0 0));
+    border: 1px solid var(--border, oklch(0.85 0 0));
+    border-radius: var(--radius-md, 0.5rem);
+    padding: var(--space-4, 1rem);
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 2;
+  }
+
+  pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  kbd {
+    background-color: var(--surface, oklch(0.95 0 0));
+    color: var(--text, oklch(0.15 0 0));
+    border: 1px solid var(--border, oklch(0.85 0 0));
+    border-bottom-width: 2px;
+    border-radius: var(--radius-sm, 0.25rem);
+    padding: 0.1em 0.4em;
+    font-size: 0.85em;
+  }
+
+  /* --------------------------------------------------------------------------
+     Tabular numbers helper class
+     -------------------------------------------------------------------------- */
+  .tabular,
+  .tabular * {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* --------------------------------------------------------------------------
+     Lists
+     -------------------------------------------------------------------------- */
+  ul,
+  ol {
+    padding-inline-start: var(--space-5, 1.25rem);
+  }
+
+  ul[role="list"],
+  ol[role="list"] {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     Inline elements
+     -------------------------------------------------------------------------- */
+  strong,
+  b {
+    font-weight: var(--weight-bold, 700);
+    color: var(--text-heading, var(--text, oklch(0.15 0 0)));
+  }
+
+  em,
+  i {
+    font-style: italic;
+  }
+
+  small {
+    font-size: var(--text-sm, 0.875rem);
+  }
+
+  mark {
+    background-color: var(--highlight, oklch(0.9 0.15 95));
+    color: var(--text, oklch(0.15 0 0));
+    border-radius: 0.1em;
+    padding: 0.05em 0.2em;
+  }
+
+  del {
+    color: var(--muted, oklch(0.5 0 0));
+    text-decoration-color: var(--error, oklch(0.55 0.2 25));
+  }
+
+  abbr[title] {
+    text-decoration: underline dotted;
+    cursor: help;
+  }
+
+  /* --------------------------------------------------------------------------
+     Media
+     -------------------------------------------------------------------------- */
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+
+  svg {
+    fill: currentColor;
+  }
+
+  /* --------------------------------------------------------------------------
+     Form elements reset
+     -------------------------------------------------------------------------- */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  fieldset {
+    border: 1px solid var(--border, oklch(0.85 0 0));
+    border-radius: var(--radius-md, 0.5rem);
+    padding: var(--space-3, 0.75rem);
+  }
+
+  legend {
+    font-weight: var(--weight-semibold, 600);
+    padding-inline: var(--space-2, 0.5rem);
+  }
+
+  /* --------------------------------------------------------------------------
+     Table reset
+     -------------------------------------------------------------------------- */
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     Horizontal rule
+     -------------------------------------------------------------------------- */
+  hr {
+    border: none;
+    border-block-start: 1px solid var(--border, oklch(0.85 0 0));
+    color: inherit;
+  }
+
+  /* --------------------------------------------------------------------------
+     Blockquote
+     -------------------------------------------------------------------------- */
+  blockquote {
+    border-inline-start: 4px solid var(--accent, oklch(0.6 0.2 260));
+    padding-inline-start: var(--space-4, 1rem);
+    color: var(--text-subtle, var(--muted, oklch(0.5 0 0)));
+    font-style: italic;
+  }
+
+  /* --------------------------------------------------------------------------
+     Details / Summary
+     -------------------------------------------------------------------------- */
+  details > summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: var(--weight-semibold, 600);
+    color: var(--accent, oklch(0.6 0.2 260));
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details[open] > summary {
+    margin-block-end: var(--space-2, 0.5rem);
+  }
+
+  /* --------------------------------------------------------------------------
+     Selection
+     -------------------------------------------------------------------------- */
+  ::selection {
+    background-color: color-mix(in oklch, var(--accent, oklch(0.6 0.2 260)) 30%, transparent);
+    color: var(--text, oklch(0.15 0 0));
+  }
+
+  /* --------------------------------------------------------------------------
+     Scrollbar (Webkit)
+     -------------------------------------------------------------------------- */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--surface, oklch(0.95 0 0));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border, oklch(0.85 0 0));
+    border-radius: 999px;
+    border: 2px solid var(--surface, oklch(0.95 0 0));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted, oklch(0.6 0 0));
+  }
+
+  /* --------------------------------------------------------------------------
+     Utilities
+     -------------------------------------------------------------------------- */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .not-sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  /* --------------------------------------------------------------------------
+     Dark mode — apply --dark-* tokens to their base names
+     -------------------------------------------------------------------------- */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:           var(--dark-bg,           oklch(0.12 0 0));
+      --surface:      var(--dark-surface,       oklch(0.17 0 0));
+      --text:         var(--dark-text,          oklch(0.93 0 0));
+      --text-heading: var(--dark-text-heading,  oklch(0.98 0 0));
+      --text-subtle:  var(--dark-text-subtle,   oklch(0.65 0 0));
+      --muted:        var(--dark-muted,         oklch(0.55 0 0));
+      --border:       var(--dark-border,        oklch(0.28 0 0));
+      --accent:       var(--dark-accent,        oklch(0.65 0.18 260));
+      --accent-text:  var(--dark-accent-text,   oklch(0.98 0 0));
+      --shadow-sm:    var(--dark-shadow-sm,     0 1px 3px oklch(0 0 0 / 0.5));
+      --shadow-md:    var(--dark-shadow-md,     0 4px 12px oklch(0 0 0 / 0.6));
+      --shadow-lg:    var(--dark-shadow-lg,     0 8px 24px oklch(0 0 0 / 0.7));
+    }
+  }
+
+  /* Manual dark theme override */
+  [data-theme="dark"] {
+    --bg:           var(--dark-bg,           oklch(0.12 0 0));
+    --surface:      var(--dark-surface,       oklch(0.17 0 0));
+    --text:         var(--dark-text,          oklch(0.93 0 0));
+    --text-heading: var(--dark-text-heading,  oklch(0.98 0 0));
+    --text-subtle:  var(--dark-text-subtle,   oklch(0.65 0 0));
+    --muted:        var(--dark-muted,         oklch(0.55 0 0));
+    --border:       var(--dark-border,        oklch(0.28 0 0));
+    --accent:       var(--dark-accent,        oklch(0.65 0.18 260));
+    --accent-text:  var(--dark-accent-text,   oklch(0.98 0 0));
+    --shadow-sm:    var(--dark-shadow-sm,     0 1px 3px oklch(0 0 0 / 0.5));
+    --shadow-md:    var(--dark-shadow-md,     0 4px 12px oklch(0 0 0 / 0.6));
+    --shadow-lg:    var(--dark-shadow-lg,     0 8px 24px oklch(0 0 0 / 0.7));
+  }
+
+  /* --------------------------------------------------------------------------
+     Reduced motion — disable all transitions and animations
+     -------------------------------------------------------------------------- */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+} /* end @layer dk-base */

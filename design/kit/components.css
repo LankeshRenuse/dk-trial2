@@ -1,0 +1,485 @@
+/* ==========================================================================
+   kit/components.css — Design-Kit UI Components
+   All states (hover, :focus-visible, active, disabled, aria-invalid).
+   Minimum 44px touch tap targets, reduced motion support.
+   Reads tokens only. Spec: docs/BUILD-PLAN.md section 5
+   ========================================================================== */
+
+@layer dk-components {
+
+  /* --------------------------------------------------------------------------
+     1. Buttons (.dk-btn)
+     -------------------------------------------------------------------------- */
+  .dk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2, 0.5rem);
+    min-height: 44px;
+    padding-inline: var(--space-4, 1rem);
+    padding-block: var(--space-2, 0.5rem);
+    font-family: inherit;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: var(--radius-md, 8px);
+    border: 1px solid transparent;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--duration-fast, 150ms) var(--ease, ease),
+                border-color var(--duration-fast, 150ms) var(--ease, ease),
+                color var(--duration-fast, 150ms) var(--ease, ease),
+                box-shadow var(--duration-fast, 150ms) var(--ease, ease);
+
+    /* Primary style by default */
+    background-color: var(--accent, oklch(0.55 0.18 240));
+    color: var(--accent-text, oklch(0.98 0.005 240));
+  }
+
+  .dk-btn:hover:not(:disabled) {
+    background-color: var(--accent-hover, oklch(0.48 0.18 240));
+  }
+
+  .dk-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .dk-btn:focus-visible {
+    outline: var(--focus-ring, 2px solid var(--accent, oklch(0.55 0.18 240)));
+    outline-offset: 2px;
+  }
+
+  .dk-btn:disabled,
+  .dk-btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Secondary */
+  .dk-btn--secondary {
+    background-color: var(--surface, oklch(0.99 0.002 240));
+    color: var(--text, oklch(0.18 0.015 240));
+    border-color: var(--border, oklch(0.88 0.015 240));
+  }
+
+  .dk-btn--secondary:hover:not(:disabled) {
+    background-color: var(--bg-subtle, oklch(0.95 0.01 240));
+    border-color: var(--muted, oklch(0.55 0.02 240));
+  }
+
+  /* Ghost */
+  .dk-btn--ghost {
+    background-color: transparent;
+    color: var(--text, oklch(0.18 0.015 240));
+    border-color: transparent;
+  }
+
+  .dk-btn--ghost:hover:not(:disabled) {
+    background-color: var(--accent-subtle, oklch(0.92 0.06 240));
+    color: var(--accent, oklch(0.55 0.18 240));
+  }
+
+  /* Danger */
+  .dk-btn--danger {
+    background-color: var(--danger, oklch(0.50 0.20 25));
+    color: var(--accent-text, oklch(0.98 0 0));
+  }
+
+  .dk-btn--danger:hover:not(:disabled) {
+    background-color: var(--danger-text, oklch(0.38 0.18 25));
+  }
+
+  /* Icon-only button */
+  .dk-btn--icon {
+    min-width: 44px;
+    min-height: 44px;
+    padding: var(--space-2, 0.5rem);
+    aspect-ratio: 1;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. Form Fields (.dk-field, .dk-input, .dk-select, .dk-checkbox)
+     -------------------------------------------------------------------------- */
+  .dk-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1, 0.25rem);
+    width: 100%;
+  }
+
+  .dk-field__label {
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 500;
+    color: var(--text, oklch(0.18 0.015 240));
+  }
+
+  .dk-field__help {
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--muted, oklch(0.55 0.02 240));
+  }
+
+  .dk-field__error {
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--danger, oklch(0.50 0.20 25));
+    display: none;
+  }
+
+  .dk-field[data-invalid="true"] .dk-field__error,
+  .dk-field:has([aria-invalid="true"]) .dk-field__error {
+    display: block;
+  }
+
+  .dk-input,
+  .dk-select {
+    width: 100%;
+    min-height: 44px;
+    padding-inline: var(--space-3, 0.75rem);
+    padding-block: var(--space-2, 0.5rem);
+    font-family: inherit;
+    font-size: var(--text-base, 1rem);
+    color: var(--text, oklch(0.18 0.015 240));
+    background-color: var(--surface, oklch(0.99 0.002 240));
+    border: 1px solid var(--border, oklch(0.88 0.015 240));
+    border-radius: var(--radius-sm, 4px);
+    transition: border-color var(--duration-fast, 150ms) var(--ease, ease),
+                outline var(--duration-fast, 150ms) var(--ease, ease);
+  }
+
+  .dk-input:hover,
+  .dk-select:hover {
+    border-color: var(--muted, oklch(0.55 0.02 240));
+  }
+
+  .dk-input:focus-visible,
+  .dk-select:focus-visible {
+    outline: var(--focus-ring, 2px solid var(--accent, oklch(0.55 0.18 240)));
+    outline-offset: 1px;
+    border-color: var(--accent, oklch(0.55 0.18 240));
+  }
+
+  .dk-input[aria-invalid="true"],
+  .dk-select[aria-invalid="true"] {
+    border-color: var(--danger, oklch(0.50 0.20 25));
+  }
+
+  .dk-checkbox-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+    min-height: 44px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .dk-checkbox {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--border, oklch(0.88 0.015 240));
+    border-radius: var(--radius-sm, 4px);
+    background-color: var(--surface, oklch(0.99 0.002 240));
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background-color var(--duration-fast, 150ms) var(--ease, ease),
+                border-color var(--duration-fast, 150ms) var(--ease, ease);
+  }
+
+  .dk-checkbox:checked {
+    background-color: var(--accent, oklch(0.55 0.18 240));
+    border-color: var(--accent, oklch(0.55 0.18 240));
+  }
+
+  .dk-checkbox:checked::before {
+    content: "";
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--accent-text, oklch(0.98 0 0));
+    border-bottom: 2px solid var(--accent-text, oklch(0.98 0 0));
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+
+  .dk-checkbox:focus-visible {
+    outline: var(--focus-ring, 2px solid var(--accent, oklch(0.55 0.18 240)));
+    outline-offset: 2px;
+  }
+
+  /* --------------------------------------------------------------------------
+     3. Card Container (.dk-card)
+     -------------------------------------------------------------------------- */
+  .dk-card {
+    background-color: var(--surface, oklch(0.99 0.002 240));
+    color: var(--text, oklch(0.18 0.015 240));
+    border: 1px solid var(--border, oklch(0.88 0.015 240));
+    border-radius: var(--radius-lg, 12px);
+    box-shadow: var(--shadow-md, 0 4px 12px oklch(0.2 0 0 / 0.08));
+    padding: var(--card-pad, var(--space-4, 1rem));
+  }
+
+  .dk-card--interactive {
+    cursor: pointer;
+    transition: transform var(--duration-fast, 150ms) var(--ease, ease),
+                box-shadow var(--duration-fast, 150ms) var(--ease, ease);
+  }
+
+  .dk-card--interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg, 0 8px 24px oklch(0.2 0 0 / 0.12));
+  }
+
+  /* --------------------------------------------------------------------------
+     4. Data Table & Responsive Mobile Wrapper (.dk-table, .dk-table-wrap)
+     -------------------------------------------------------------------------- */
+  .dk-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border, oklch(0.88 0.015 240));
+    border-radius: var(--radius-md, 8px);
+  }
+
+  .dk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm, 0.875rem);
+    text-align: left;
+  }
+
+  .dk-table th {
+    background-color: var(--bg-subtle, oklch(0.95 0.01 240));
+    color: var(--text-subtle, oklch(0.42 0.02 240));
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+    border-bottom: 1px solid var(--border, oklch(0.88 0.015 240));
+    white-space: nowrap;
+  }
+
+  .dk-table td {
+    padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+    border-bottom: 1px solid var(--border, oklch(0.88 0.015 240));
+    color: var(--text, oklch(0.18 0.015 240));
+  }
+
+  .dk-table tbody tr:hover {
+    background-color: var(--bg-subtle, oklch(0.95 0.01 240));
+  }
+
+  .dk-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  @media (max-width: 480px) {
+    .dk-table-wrap:has(.dk-table--stack) {
+      border: none;
+      overflow-x: visible;
+    }
+
+    .dk-table--stack,
+    .dk-table--stack tbody,
+    .dk-table--stack tr {
+      display: block;
+      width: 100%;
+    }
+
+    .dk-table--stack thead {
+      display: none;
+    }
+
+    .dk-table--stack tr {
+      background-color: var(--surface, oklch(0.99 0.002 240));
+      border: 1px solid var(--border, oklch(0.88 0.015 240));
+      border-radius: var(--radius-md, 8px);
+      padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+      margin-bottom: var(--space-3, 0.75rem);
+    }
+
+    .dk-table--stack tr:last-child {
+      margin-bottom: 0;
+    }
+
+    .dk-table--stack td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3, 0.75rem);
+      padding: var(--space-2, 0.5rem) 0;
+      text-align: right;
+    }
+
+    .dk-table--stack td[data-label]::before {
+      content: attr(data-label);
+      font-size: var(--text-xs, 0.75rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle, oklch(0.42 0.02 240));
+      text-align: left;
+      flex-shrink: 0;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     5. Status Badges (.dk-badge)
+     -------------------------------------------------------------------------- */
+  .dk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1, 0.25rem);
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 600;
+    line-height: 1;
+    padding-inline: var(--space-2, 0.5rem);
+    padding-block: calc(var(--space-1, 0.25rem) * 1.2);
+    border-radius: var(--radius-pill, 9999px);
+    white-space: nowrap;
+    background-color: var(--accent-subtle, oklch(0.92 0.06 240));
+    color: var(--accent, oklch(0.55 0.18 240));
+  }
+
+  .dk-badge--neutral {
+    background-color: var(--bg-subtle, oklch(0.95 0.01 240));
+    color: var(--text-subtle, oklch(0.42 0.02 240));
+  }
+
+  .dk-badge--success {
+    background-color: var(--success-subtle, oklch(0.93 0.05 145));
+    color: var(--success-text, oklch(0.35 0.15 145));
+  }
+
+  .dk-badge--warning {
+    background-color: var(--warning-subtle, oklch(0.94 0.07 80));
+    color: var(--warning-text, oklch(0.38 0.14 75));
+  }
+
+  .dk-badge--error {
+    background-color: var(--danger-subtle, oklch(0.93 0.06 25));
+    color: var(--danger-text, oklch(0.38 0.18 25));
+  }
+
+  /* --------------------------------------------------------------------------
+     6. Top Navigation Bar (.dk-topbar)
+     -------------------------------------------------------------------------- */
+  .dk-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding-inline: var(--space-4, 1rem);
+    background-color: var(--surface, oklch(0.99 0.002 240));
+    border-bottom: 1px solid var(--border, oklch(0.88 0.015 240));
+    backdrop-filter: blur(8px);
+  }
+
+  .dk-topbar__brand {
+    font-family: var(--font-heading, inherit);
+    font-weight: 700;
+    font-size: var(--text-lg, 1.125rem);
+    color: var(--text, oklch(0.18 0.015 240));
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+  }
+
+  .dk-topbar__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3, 0.75rem);
+  }
+
+  /* --------------------------------------------------------------------------
+     7. Empty State (.dk-empty)
+     -------------------------------------------------------------------------- */
+  .dk-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 220px;
+    padding: var(--space-6, 1.5rem);
+    gap: var(--space-3, 0.75rem);
+    background-color: var(--surface, oklch(0.99 0.002 240));
+    border: 1px dashed var(--border, oklch(0.88 0.015 240));
+    border-radius: var(--radius-lg, 12px);
+  }
+
+  .dk-empty__title {
+    font-family: var(--font-heading, inherit);
+    font-size: var(--text-lg, 1.125rem);
+    font-weight: 600;
+    color: var(--text, oklch(0.18 0.015 240));
+  }
+
+  .dk-empty__desc {
+    font-size: var(--text-sm, 0.875rem);
+    color: var(--muted, oklch(0.55 0.02 240));
+    max-width: 400px;
+  }
+
+  /* --------------------------------------------------------------------------
+     8. Stat / Metric Tile (.dk-stat)
+     -------------------------------------------------------------------------- */
+  .dk-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1, 0.25rem);
+    background-color: var(--surface, oklch(0.99 0.002 240));
+    border: 1px solid var(--border, oklch(0.88 0.015 240));
+    border-radius: var(--radius-md, 8px);
+    padding: var(--space-4, 1rem);
+  }
+
+  .dk-stat__label {
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted, oklch(0.55 0.02 240));
+  }
+
+  .dk-stat__value {
+    font-size: var(--text-3xl, 1.875rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--text, oklch(0.18 0.015 240));
+  }
+
+  .dk-stat__delta {
+    font-size: var(--text-xs, 0.75rem);
+    font-weight: 500;
+    color: var(--text-subtle, oklch(0.42 0.02 240));
+  }
+
+  .dk-stat__delta--positive {
+    color: var(--success, oklch(0.45 0.16 145));
+  }
+
+  .dk-stat__delta--negative {
+    color: var(--danger, oklch(0.50 0.20 25));
+  }
+
+  /* --------------------------------------------------------------------------
+     Reduced Motion Support
+     -------------------------------------------------------------------------- */
+  @media (prefers-reduced-motion: reduce) {
+    .dk-btn,
+    .dk-card--interactive,
+    .dk-input,
+    .dk-select,
+    .dk-checkbox {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
